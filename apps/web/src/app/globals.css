@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ink: 241 245 249;
+  --mist: 148 163 184;
+  --line: 51 65 85;
+  --surface: 6 11 24;
+  --surface-2: 15 23 42;
+  --accent: 10 185 129;
+  --accent-2: 56 189 248;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: rgb(var(--ink));
+  background:
+    radial-gradient(circle at top left, rgba(10, 185, 129, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 32%),
+    linear-gradient(180deg, rgb(var(--surface)) 0%, rgb(2 6 23) 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent 85%);
+}
+
+::selection {
+  background: rgba(10, 185, 129, 0.4);
+  color: white;
+}
+
+* {
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+.youtube-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.youtube-frame iframe {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-3 pb-10 pt-4 sm:px-6 sm:pb-14 sm:pt-6 lg:px-8;
+  }
+
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .panel {
+    @apply glass rounded-3xl shadow-2xl shadow-black/20;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200;
+  }
+
+  .page-title {
+    @apply text-3xl font-semibold tracking-tight sm:text-4xl;
+  }
+
+  .page-subtitle {
+    @apply max-w-2xl text-sm leading-6 text-slate-300 sm:text-base;
+  }
+
+  .stat-card {
+    @apply panel p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald-400/30 hover:bg-white/10;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-emerald-400/40 focus:outline-none focus:ring-2 focus:ring-emerald-400/20;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-2xl bg-emerald-400 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10;
+  }
+
+  .subtitle-line {
+    @apply rounded-2xl border border-transparent px-3 py-3 text-sm leading-6 text-slate-300 transition;
+  }
+
+  .subtitle-line-active {
+    @apply border-emerald-400/30 bg-emerald-400/10 text-white;
+  }
+
+  .flip-card {
+    perspective: 1200px;
+  }
+
+  .flip-card-inner {
+    transform-style: preserve-3d;
+    transition: transform 500ms ease;
+  }
+
+  .flip-card-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-face {
+    backface-visibility: hidden;
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+}

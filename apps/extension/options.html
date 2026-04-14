@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartLearn Extension Settings</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        color: #e2e8f0;
+        background:
+          radial-gradient(circle at top left, rgba(16, 185, 129, 0.15), transparent 28%),
+          linear-gradient(180deg, #020617 0%, #0f172a 100%);
+      }
+
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 48px 24px;
+      }
+
+      .panel {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(16px);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 32px;
+      }
+
+      p {
+        margin: 0;
+        line-height: 1.7;
+        color: #cbd5e1;
+      }
+
+      label {
+        display: block;
+        margin-top: 22px;
+      }
+
+      span {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(2, 6, 23, 0.55);
+        color: white;
+        border-radius: 18px;
+        padding: 14px 16px;
+        box-sizing: border-box;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      button {
+        margin-top: 22px;
+        border: 0;
+        border-radius: 18px;
+        background: #10b981;
+        color: #04111f;
+        padding: 14px 20px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      #status {
+        margin-top: 16px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="panel">
+        <h1>SmartLearn Extension</h1>
+        <p>
+          Set the backend API base URL and your SmartLearn JWT token. The extension uses them to save
+          the current YouTube lesson into your account.
+        </p>
+
+        <form id="settings-form">
+          <label>
+            <span>Backend API URL</span>
+            <input id="apiBaseUrl" type="url" placeholder="http://localhost:4000/api" />
+          </label>
+
+          <label>
+            <span>JWT token</span>
+            <textarea id="authToken" placeholder="Paste the JWT from SmartLearn after login"></textarea>
+          </label>
+
+          <button type="submit">Save Settings</button>
+          <div id="status"></div>
+        </form>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "SmartLearn Save to App",
+  "description": "Save the current YouTube lesson into SmartLearn with one click.",
+  "version": "1.0.0",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html"
+}
+

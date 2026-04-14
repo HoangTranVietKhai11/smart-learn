@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum FlashcardSource {
+  AI
+  MANUAL
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  passwordHash String     @map("password")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  courses      Course[]
+  notes        Note[]
+  flashcards   Flashcard[]
+  progress     Progress[]
+
+  @@index([createdAt], map: "idx_user_created_at")
+  @@map("users")
+}
+
+model Course {
+  id         String   @id @default(uuid()) @db.Uuid
+  title      String
+  youtubeUrl String   @map("youtube_url")
+  thumbnail  String?
+  userId     String   @map("user_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  videos     Video[]
+
+  @@unique([userId, youtubeUrl], map: "uniq_course_user_url")
+  @@index([userId, createdAt], map: "idx_course_user_created_at")
+  @@map("courses")
+}
+
+model Video {
+  id             String      @id @default(uuid()) @db.Uuid
+  courseId       String      @map("course_id") @db.Uuid
+  title          String
+  youtubeVideoId String      @map("youtube_video_id")
+  duration       Int
+  orderIndex     Int         @map("order_index")
+  course         Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  subtitles      Subtitle[]
+  notes          Note[]
+  quizzes        Quiz[]
+  progress       Progress[]
+  flashcards     Flashcard[]
+
+  @@unique([courseId, youtubeVideoId], map: "uniq_video_course_youtube")
+  @@index([courseId, orderIndex], map: "idx_video_course_order")
+  @@index([youtubeVideoId], map: "idx_video_youtube_id")
+  @@map("videos")
+}
+
+model Subtitle {
+  id             String   @id @default(uuid()) @db.Uuid
+  videoId        String   @map("video_id") @db.Uuid
+  startTime      Float    @map("start_time")
+  endTime        Float    @map("end_time")
+  originalText   String   @map("original_text")
+  translatedText String?  @map("translated_text")
+  video          Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([videoId, startTime], map: "uniq_subtitle_video_start")
+  @@index([videoId, startTime], map: "idx_subtitle_video_start")
+  @@map("subtitles")
+}
+
+model Note {
+  id        String   @id @default(uuid()) @db.Uuid
+  videoId    String   @map("video_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  timestamp Float
+  content   String
+  createdAt DateTime @default(now()) @map("created_at")
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, videoId, timestamp], map: "idx_note_user_video_timestamp")
+  @@map("notes")
+}
+
+model Flashcard {
+  id        String          @id @default(uuid()) @db.Uuid
+  userId    String          @map("user_id") @db.Uuid
+  videoId   String?         @map("video_id") @db.Uuid
+  question  String
+  answer    String
+  source    FlashcardSource
+  createdAt DateTime        @default(now()) @map("created_at")
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video     Video?          @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  schedule  ReviewSchedule?
+
+  @@index([userId, createdAt], map: "idx_flashcard_user_created_at")
+  @@index([videoId], map: "idx_flashcard_video_id")
+  @@map("flashcards")
+}
+
+model Quiz {
+  id            String   @id @default(uuid()) @db.Uuid
+  videoId       String   @map("video_id") @db.Uuid
+  question      String
+  options       Json
+  correctAnswer String   @map("correct_answer")
+  explanation   String
+  video         Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([videoId], map: "idx_quiz_video_id")
+  @@map("quizzes")
+}
+
+model Progress {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  videoId        String   @map("video_id") @db.Uuid
+  isCompleted    Boolean  @default(false) @map("is_completed")
+  watchedSeconds Float    @default(0) @map("watched_seconds")
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video          Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId], map: "uniq_progress_user_video")
+  @@index([userId, isCompleted], map: "idx_progress_user_completed")
+  @@map("progress")
+}
+
+model ReviewSchedule {
+  id             String    @id @default(uuid()) @db.Uuid
+  flashcardId    String    @unique @map("flashcard_id") @db.Uuid
+  nextReviewDate DateTime  @map("next_review_date")
+  intervalDays   Int       @default(1) @map("interval_days")
+  easeFactor     Float     @default(2.5) @map("ease_factor")
+  flashcard      Flashcard @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+
+  @@index([nextReviewDate], map: "idx_review_schedule_next_review")
+  @@map("review_schedules")
+}
+
