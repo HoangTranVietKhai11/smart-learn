@@ -208,6 +208,9 @@ export const apiClient = {
 
 export const getErrorMessage = (error: unknown) => {
   if (axios.isAxiosError(error)) {
+    if (!error.response) {
+      return "Network Error: Could not connect to the API. Please ensure the backend is running and check your CORS configuration.";
+    }
     return (
       error.response?.data?.error?.message ??
       error.message ??
